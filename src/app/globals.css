@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f1f3f4;
+  --surface: #ffffff;
+}
+
+html.dark {
+  --background: #1f1f1f;
+  --surface: #2a2a2a;
+}
+
+html,
+body {
+  background: var(--background);
+  color: #202124;
+}
+
+html.dark body {
+  color: #e8eaed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Google Classroom-style components (with dark-mode variants) */
+@layer components {
+  .gc-card {
+    @apply rounded-lg border border-gray-200 shadow-card;
+    background: var(--surface);
+  }
+  html.dark .gc-card {
+    @apply border-gray-700;
+  }
+  .gc-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .gc-btn-primary {
+    @apply gc-btn bg-primary text-white hover:bg-primary-dark;
+  }
+  .gc-btn-outline {
+    @apply gc-btn border border-gray-300 bg-white text-ink hover:bg-gray-50;
+  }
+  html.dark .gc-btn-outline {
+    @apply border-gray-600 bg-transparent text-gray-100 hover:bg-gray-800;
+  }
+  .gc-btn-ghost {
+    @apply gc-btn text-primary hover:bg-primary-light;
+  }
+  html.dark .gc-btn-ghost {
+    @apply hover:bg-gray-800;
+  }
+  .gc-input {
+    @apply w-full rounded-md border border-gray-300 px-3 py-2 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary;
+  }
+  html.dark .gc-input {
+    @apply border-gray-600 bg-gray-800 text-gray-100 placeholder:text-gray-500;
+  }
+  .gc-label {
+    @apply mb-1 block text-sm font-medium text-ink-muted;
+  }
+}
+
+/* Dark-mode helpers for utility-styled surfaces */
+html.dark .bg-background {
+  background-color: #1f1f1f;
+}
+html.dark .bg-surface {
+  background: var(--surface) !important;
+}
+html.dark .bg-white {
+  background: var(--surface);
+}
+html.dark .text-ink {
+  color: #e8eaed;
+}
+html.dark .text-ink-muted {
+  color: #9aa0a6;
+}
+html.dark .bg-gray-50,
+html.dark .bg-gray-100 {
+  background: #333;
+}
+html.dark .border-gray-200,
+html.dark .border-gray-100 {
+  border-color: #3c4043;
+}
+
+/* Markdown rendering */
+.prose-gc h1 {
+  @apply text-2xl font-semibold mt-2 mb-4 text-ink;
+}
+.prose-gc h2 {
+  @apply text-xl font-semibold mt-5 mb-2 text-ink;
+}
+.prose-gc h3 {
+  @apply text-lg font-semibold mt-4 mb-2 text-ink;
+}
+.prose-gc p {
+  @apply my-2 leading-relaxed text-ink;
+}
+.prose-gc ul {
+  @apply list-disc pl-6 my-2;
+}
+.prose-gc ol {
+  @apply list-decimal pl-6 my-2;
+}
+.prose-gc li {
+  @apply my-1;
+}
+.prose-gc code {
+  @apply bg-gray-100 rounded px-1 py-0.5 text-sm font-mono;
+}
+.prose-gc pre {
+  @apply bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto my-3;
+}
+.prose-gc pre code {
+  @apply bg-transparent text-gray-100 p-0;
+}
+.prose-gc strong {
+  @apply font-semibold;
+}
+.prose-gc a {
+  @apply text-primary underline;
+}
+
+/* Flashcard flip */
+.flip-card {
+  perspective: 1200px;
+}
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s;
+  transform-style: preserve-3d;
+}
+.flip-inner.flipped {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+/* Toast animation */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.toast-enter {
+  animation: toast-in 0.2s ease-out;
+}
